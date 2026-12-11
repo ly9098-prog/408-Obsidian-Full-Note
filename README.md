@@ -12,6 +12,7 @@
 ## 按日期选择背诵
 
 点击日期打开排版好的网页；同日多版展示最新版，旧版保留在归档中。
+提前发布多天时，固定最新入口打开资料日期最大的一期；按下面的日期选择当天内容。
 
 - [2026-12-12 · 四科28点](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-12-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5-03.html) · [Markdown](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-12-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5-03.md)
 - [2026-12-13 · 四科28点](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-13-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5.html) · [Markdown](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-13-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5.md)
