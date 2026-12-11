@@ -2,6 +2,16 @@
   "generator": "exam408-daily/v1",
   "entries": [
     {
+      "id": "2026-12-19-今日背诵",
+      "date": "2026-12-19",
+      "version": 1,
+      "title": "408 今日考前背诵",
+      "cards": 28,
+      "html": "daily/2026-12-19-今日背诵.html",
+      "markdown": "daily/2026-12-19-今日背诵.md",
+      "sha256": "931c0101afc7f2b5280491a57942a64dcfc32618a6fa4ead79a1b66d0dbdbd68"
+    },
+    {
       "id": "2026-12-18-今日背诵",
       "date": "2026-12-18",
       "version": 1,
