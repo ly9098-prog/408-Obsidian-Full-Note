@@ -8,6 +8,19 @@
 
 今日背诵入口会随新一期发布自动更新，可以收藏，也可以点击本仓库右侧 **About** 下的网站链接进入。
 
+<!-- exam408-daily:dates:start -->
+## 按日期选择背诵
+
+点击日期打开排版好的网页；同日多版展示最新版，旧版保留在归档中。
+
+- [2026-12-12 · 四科28点](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-12-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5-03.html) · [Markdown](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-12-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5-03.md)
+- [2026-12-13 · 四科28点](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-13-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5.html) · [Markdown](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-13-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5.md)
+- [2026-12-14 · 四科28点](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-14-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5.html) · [Markdown](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-14-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5.md)
+- [2026-12-15 · 四科28点](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-15-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5.html) · [Markdown](https://ly9098-prog.github.io/408-Obsidian-Full-Note/daily/2026-12-15-%E4%BB%8A%E6%97%A5%E8%83%8C%E8%AF%B5.md)
+
+新一期发布后，本列表和网页日期目录自动更新；生成本地文件不会发布。
+<!-- exam408-daily:dates:end -->
+
 ## 原始知识库
 
 [查看 Obsidian 笔记、使用说明与授权信息](<CS408-Obsidian-Note-latest/README.md>)。
