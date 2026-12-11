@@ -1,0 +1,35 @@
+{
+  "generator": "exam408-daily/v1",
+  "entries": [
+    {
+      "id": "2026-12-12-今日背诵-03",
+      "date": "2026-12-12",
+      "version": 3,
+      "title": "408 今日考前背诵",
+      "cards": 28,
+      "html": "daily/2026-12-12-今日背诵-03.html",
+      "markdown": "daily/2026-12-12-今日背诵-03.md",
+      "sha256": "dad2b0676b545b3952a9fe9e00541fc623528732bfc0156dd92243769868e7ff"
+    },
+    {
+      "id": "2026-12-12-今日背诵-02",
+      "date": "2026-12-12",
+      "version": 2,
+      "title": "408 今日考前背诵",
+      "cards": 28,
+      "html": "daily/2026-12-12-今日背诵-02.html",
+      "markdown": "daily/2026-12-12-今日背诵-02.md",
+      "sha256": "2f8aba7c64013af135350c612e935cef3309d49cdfacd33fa4b2931330dfbac0"
+    },
+    {
+      "id": "2026-12-12-今日背诵",
+      "date": "2026-12-12",
+      "version": 1,
+      "title": "408 今日考前背诵",
+      "cards": 4,
+      "html": "daily/2026-12-12-今日背诵.html",
+      "markdown": "daily/2026-12-12-今日背诵.md",
+      "sha256": "a130053c658f563b579bebbb237db1acd2f44c34fb71f9c3f8f7727cbb269610"
+    }
+  ]
+}

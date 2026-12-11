@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>408 今日考前背诵</title>
+<style></style>
+<style>
+:root {
+  --canvas: #f5f3ec; --surface: #fffefa; --ink: #24362e; --muted: #60695f;
+  --line: #dddcd1; --soft: #efeee6; --accent: #b44d2c; --accent-soft: #f7e8df;
+  --green: #346348; --green-soft: #e5eee3; --rail: #21372e; --rail-ink: #f5f3e7;
+  --rail-muted: #b6c3b5; --body-size: 17px; --ease: cubic-bezier(.16,1,.3,1);
+  --ui: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --reading: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark; --canvas: #19241f; --surface: #233029; --ink: #e6e9dc;
+  --muted: #afb9ab; --line: #415046; --soft: #2b3930; --accent: #eaa182;
+  --accent-soft: #46352b; --green: #acd0aa; --green-soft: #324a37;
+  --rail: #14201a; --rail-ink: #f1f1df; --rail-muted: #b1c1ae;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; scrollbar-color: #aeb5a6 var(--canvas); }
+body { margin: 0; color: var(--ink); background: var(--canvas); font-family: var(--ui); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button, summary, select { cursor: pointer; }
+button { touch-action: manipulation; }
+button { border: 0; }
+button:disabled { cursor: default; opacity: .4; }
+button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+::selection { color: var(--surface); background: var(--accent); }
+input { caret-color: var(--accent); }
+a { color: var(--accent); text-underline-offset: 4px; }
+p, h1, h2, h3 { margin: 0; }
+.katex { font-size: 1.06em; color: inherit; }
+.katex-display { margin: .85em 0; overflow-x: auto; overflow-y: hidden; padding: .2em .05em; max-width: 100%; }
+.katex-display > .katex { white-space: nowrap; }
+.math-block { min-width: 0; max-width: 100%; }
+svg.icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.svg-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+.skip-link { position: fixed; top: -80px; left: 20px; z-index: 30; padding: 10px 16px; background: var(--surface); }
+.skip-link:focus { top: 12px; }
+.rail { width: 250px; position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; background: var(--rail); color: var(--rail-ink); padding: 33px 22px 25px; z-index: 10; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 8px; }
+.brand-mark { width: 36px; height: 40px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.brand-name { font-family: var(--reading); font-size: 24px; letter-spacing: .06em; font-weight: 700; line-height: 1.2; }
+.brand-note { display: block; color: var(--rail-muted); font-size: 11px; margin-top: 5px; letter-spacing: .08em; }
+.rail-divider { margin: 30px 8px 24px; border: 0; height: 1px; background: #ffffff26; }
+.nav-label { color: var(--rail-muted); font-size: 12px; padding: 0 13px 12px; }
+.subject-nav { display: grid; gap: 9px; }
+.subject-button { position: relative; width: 100%; display: flex; align-items: center; gap: 11px; padding: 14px 12px 19px; text-align: left; background: transparent; border-radius: 9px; color: var(--rail-muted); font-size: 14px; transition: background .18s, color .18s; }
+.subject-button:hover { background: #ffffff0c; color: var(--rail-ink); }
+.subject-button[aria-pressed="true"] { background: #f4f1dc; color: #263b2e; }
+.subject-name { flex: 1; font-weight: 550; white-space: nowrap; font-size: 13px; }
+.subject-count { font-size: 11px; font-variant-numeric: tabular-nums; }
+.subject-meter { position: absolute; height: 2px; bottom: 8px; left: 42px; right: 13px; background: #ffffff20; }
+.subject-meter span { display: block; width: 0; height: 100%; background: #9ab68d; transition: width .3s var(--ease); }
+.subject-button[aria-pressed="true"] .subject-meter { background: #263b2e22; }
+.subject-button[aria-pressed="true"] .subject-meter span { background: #346348; }
+.all-button { display: flex; align-items: center; gap: 9px; padding: 15px 12px; margin-top: 9px; background: transparent; color: var(--rail-muted); font-size: 12px; }
+.all-button:hover, .all-button[aria-pressed="true"] { color: var(--rail-ink); }
+.all-button .icon { width: 16px; }
+.rail-bottom { margin-top: auto; padding: 26px 10px 0; }
+.progress-caption { display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 12px; color: var(--rail-muted); }
+.progress-caption strong { font-size: 18px; font-weight: 500; color: var(--rail-ink); font-variant-numeric: tabular-nums; }
+.progress-caption small { font-size: 11px; color: var(--rail-muted); }
+.progress-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 5px; margin: 15px 0 18px; }
+.progress-dot { height: 7px; border-radius: 1px; background: #ffffff20; }
+.progress-dot.mastered { background: #b5c79a; }
+.progress-dot.review { background: #e4a47d; }
+.rail-hint { color: var(--rail-muted); font: 12px/1.8 var(--reading); }
+.workspace { margin-left: 250px; padding: 0 52px 50px; max-width: 1700px; }
+.topbar { min-height: 84px; display: flex; justify-content: space-between; align-items: center; gap: 18px; border-bottom: 1px solid var(--line); }
+.topbar-date { color: var(--muted); font-size: 12px; }
+.topbar-actions { display: flex; gap: 6px; align-items: center; }
+.icon-button { width: 36px; height: 36px; display: inline-grid; place-items: center; background: transparent; color: var(--muted); border-radius: 7px; transition: color .18s, background .18s; }
+.icon-button:hover { background: var(--soft); color: var(--ink); }
+.font-control { display: flex; align-items: center; margin-right: 10px; border-right: 1px solid var(--line); padding-right: 12px; }
+.font-control button { font-size: 13px; font-weight: 650; }
+.hero { display: flex; justify-content: space-between; gap: 36px; align-items: center; padding: 38px 0 32px; }
+h1 { font-family: var(--reading); font-size: 42px; line-height: 1.4; font-weight: 750; letter-spacing: -.03em; }
+.hero-copy > p { font-size: 13px; color: var(--muted); margin-top: 9px; }
+.hero-copy > p strong { font-weight: 650; color: var(--ink); }
+.hero-accent { display: inline-block; position: relative; }
+.hero-accent::after { position: absolute; content: ""; height: 4px; left: 0; right: 0; bottom: 0; background: var(--accent); border-radius: 2px; }
+.primary { background: var(--accent); color: #fffdfa; padding: 13px 21px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 7px; font-size: 13px; font-weight: 600; transition: filter .18s, transform .18s; white-space: nowrap; }
+.primary:hover { filter: brightness(.92); transform: translateY(-1px); }
+:root[data-theme="dark"] .primary { color: #1b251f; }
+.hero-cta { flex-shrink: 0; text-align: right; }
+.hero-cta p { color: var(--muted); font-size: 11px; margin-top: 8px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 15px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.mode-switch { display: flex; gap: 3px; padding: 4px; background: var(--soft); border-radius: 8px; }
+.mode-button { display: inline-flex; gap: 7px; align-items: center; padding: 7px 14px; border-radius: 5px; background: transparent; color: var(--muted); font-size: 12px; }
+.mode-button .icon { width: 15px; height: 15px; }
+.mode-button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px #162b2012; }
+.search-wrap { display: flex; align-items: center; gap: 9px; margin-left: auto; color: var(--muted); }
+.search { width: 206px; min-width: 0; border: 0; outline: none; background: transparent; padding: 9px 0; font-size: 12px; }
+.search::placeholder { color: var(--muted); opacity: 1; }
+.search-wrap:focus-within { color: var(--accent); }
+.search:focus-visible { outline: 0; }
+.search-wrap:focus-within { box-shadow: 0 2px var(--accent); }
+.search-shortcut { border: 1px solid var(--line); border-radius: 3px; font-size: 10px; padding: 0 5px; }
+.status-select { font-size: 12px; border: 0; border-left: 1px solid var(--line); background: var(--canvas); padding: 7px 6px 7px 15px; max-width: 130px; }
+.section-heading { display: flex; align-items: center; gap: 12px; padding: 29px 0 18px; }
+.section-heading > .icon { color: var(--green); width: 22px; height: 22px; }
+.section-heading h2 { font-size: 17px; font-weight: 650; }
+.section-count { font-size: 11px; color: var(--muted); }
+.section-heading .quiet { margin-left: auto; font-size: 11px; }
+.quiet { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: transparent; color: var(--muted); font-size: 12px; padding: 6px 8px; border-radius: 4px; }
+.quiet:hover { color: var(--ink); background: var(--soft); }
+.quiet .icon { width: 15px; height: 15px; }
+.cards { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: clip; }
+.study-card { position: relative; padding: 29px 33px 21px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; transition: background .2s; }
+.study-card:last-of-type { border-bottom: 0; }
+.card-subject { display: none; margin-bottom: 11px; color: var(--muted); font-size: 12px; }
+.cards[data-all="true"] .card-subject { display: block; }
+.study-card[data-status="mastered"] { background: color-mix(in srgb, var(--green-soft) 22%, var(--surface)); }
+.card-heading { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; }
+.card-number { color: var(--accent); font-size: 13px; font-weight: 550; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.card-heading h3 { font-size: 18px; font-weight: 650; letter-spacing: -.02em; text-wrap: balance; }
+.status-label { margin-left: auto; flex-shrink: 0; color: var(--muted); font-size: 11px; display: inline-flex; align-items: center; gap: 5px; }
+.status-label::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.study-card[data-status="mastered"] .status-label { color: var(--green); }
+.study-card[data-status="review"] .status-label { color: var(--accent); }
+.memory-content { font-family: var(--reading); font-size: var(--body-size); line-height: 1.95; padding-left: 30px; max-width: 78ch; overflow-wrap: anywhere; }
+.memory-content p { margin-bottom: 10px; }
+.memory-content p:last-child { margin-bottom: 0; }
+.memory-content strong { color: var(--green); font-weight: 750; }
+.memory-content ol, .memory-content ul { padding-left: 1.4em; margin: 8px 0 12px; }
+.memory-content li + li { margin-top: 5px; }
+.memory-content p.pitfall { font-family: var(--ui); color: var(--muted); font-size: calc(var(--body-size) - 3px); line-height: 1.8; margin-top: 12px; }
+.memory-content p.pitfall strong { color: var(--accent); font-weight: 600; }
+code { font-family: "Cascadia Mono", "SFMono-Regular", monospace; background: var(--soft); padding: 2px 4px; border-radius: 3px; font-size: .85em; overflow-wrap: anywhere; }
+.recall-hint { color: var(--muted); padding: 28px 30px; font-family: var(--reading); background: var(--soft); font-size: 16px; border-radius: 5px; }
+.sources { margin: 14px 0 0 30px; color: var(--muted); font-size: 12px; }
+.sources summary { display: flex; width: fit-content; align-items: center; gap: 6px; list-style: none; padding: 4px 0; }
+.sources summary::-webkit-details-marker { display: none; }
+.sources summary .icon { width: 13px; height: 13px; }
+.sources summary .icon:last-child { width: 12px; transition: transform .15s; }
+.sources[open] summary .icon:last-child { transform: rotate(180deg); }
+.sources > div { font-size: 12px; overflow-wrap: anywhere; padding: 8px 12px; margin-top: 5px; background: var(--soft); border-radius: 4px; }
+.sources p + p { margin-top: 5px; }
+.card-actions { display: flex; align-items: center; gap: 7px; margin: 13px 0 0 22px; }
+.action-spacer { flex: 1; }
+.review-button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+.master-button { display: flex; align-items: center; gap: 6px; padding: 6px 11px; color: var(--green); background: var(--green-soft); border: 1px solid transparent; border-radius: 4px; font-size: 12px; }
+.master-button .icon { width: 15px; height: 15px; }
+.master-button:hover { border-color: var(--green); }
+.master-button[aria-pressed="true"] { color: var(--surface); background: var(--green); }
+.empty { text-align: center; padding: 65px 24px; border: 1px dashed var(--line); border-radius: 8px; }
+.empty .icon { width: 29px; height: 29px; color: var(--muted); margin-bottom: 13px; }
+.empty h3 { font-size: 17px; }
+.empty p { color: var(--muted); font-size: 13px; margin: 6px 0 18px; }
+.outro { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 21px 0 24px; font-size: 12px; color: var(--muted); }
+.outro button { color: var(--accent); }
+.notes-panel { border-top: 1px solid var(--line); padding-top: 24px; }
+.notes-panel h2 { font-size: 12px; margin-bottom: 10px; }
+.notes-panel p { color: var(--muted); font-size: 12px; line-height: 1.9; overflow-wrap: anywhere; }
+.notes-panel p + p { margin-top: 5px; }
+.page-footer { margin-top: 24px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; }
+.page-footer .icon { width: 12px; height: 12px; vertical-align: -2px; margin-right: 4px; }
+.focus-view { padding-top: 30px; }
+.focus-meta { display: flex; gap: 15px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+.focus-track { height: 3px; background: var(--line); margin-bottom: 24px; }
+.focus-track > span { display: block; height: 100%; background: var(--accent); transition: width .3s var(--ease); }
+.focus-paper { padding: 40px 45px; min-height: 340px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.focus-paper h2 { font-family: var(--reading); font-size: 28px; line-height: 1.5; margin: 14px 0 25px; }
+.focus-question { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--accent); }
+.focus-paper .memory-content { padding-left: 0; }
+.focus-invitation { padding: 20px 0 35px; color: var(--muted); font-size: 15px; }
+.focus-flip { margin-top: 25px; }
+.focus-ratings { display: flex; gap: 12px; margin-top: 25px; }
+.secondary { padding: 12px 20px; display: inline-flex; gap: 8px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 6px; background: transparent; font-size: 13px; }
+.secondary:hover { border-color: var(--accent); background: var(--accent-soft); }
+.focus-navigation { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+.focus-shortcuts { color: var(--muted); font-size: 11px; }
+kbd { font-family: var(--ui); }
+.focus-empty { padding: 55px 20px; text-align: center; }
+.focus-empty h2 { font-family: var(--reading); font-size: 27px; }
+.focus-empty p { color: var(--muted); font-size: 13px; margin: 14px 0 25px; }
+.toast { position: fixed; bottom: 24px; left: calc(50% + 125px); transform: translate(-50%,15px); background: var(--rail); color: var(--rail-ink); padding: 11px 20px; border-radius: 6px; box-shadow: 0 8px 22px #14211b26; font-size: 12px; pointer-events: none; opacity: 0; transition: opacity .18s, transform .18s; z-index: 40; }
+.toast.show { opacity: 1; transform: translate(-50%,0); }
+@media (min-width: 1500px) { .workspace { padding-left: 76px; padding-right: 76px; } .memory-content { max-width: 80ch; } }
+@media (max-width: 1120px) { .rail { width: 216px; padding-inline: 15px; } .workspace { margin-left: 216px; padding-inline: 30px; } .hero { gap: 15px; } h1 { font-size: 35px; } .search { width: 150px; } .search-shortcut { display: none; } .toolbar { gap: 8px; } .mode-button { padding-inline: 10px; } .subject-name { font-size: 12px; } }
+@media (max-width: 850px) {
+  .rail { position: sticky; top: 0; width: 100%; padding: 18px 22px 0; }
+  .brand { padding: 0; } .brand-name { font-size: 20px; } .brand-mark { width: 30px; height: 31px; } .brand-note { margin-top: 2px; font-size: 11px; }
+  .rail-divider, .nav-label, .rail-bottom { display: none; }
+  .subject-nav { display: flex; gap: 5px; padding-top: 20px; overflow-x: auto; scrollbar-width: none; }
+  .subject-button { min-width: fit-content; flex: 1; justify-content: center; padding: 12px 12px 16px; gap: 7px; border-radius: 6px 6px 0 0; }
+  .subject-button .icon { width: 15px; height: 15px; } .subject-meter { left: 12px; right: 12px; bottom: 6px; }
+  .subject-name { flex: initial; } .subject-count { font-size: 11px; }
+  .all-button { position: absolute; right: 22px; top: 17px; margin: 0; font-size: 11px; }
+  .workspace { margin-left: 0; padding-inline: 26px; }
+  .topbar { min-height: 62px; } .topbar-date { font-size: 11px; }
+  .hero { padding: 29px 0 25px; } .hero-cta p { display: none; }
+  .hero-cta .primary { padding: 12px 15px; } h1 { font-size: 34px; }
+  .toast { left: 50%; }
+}
+@media (max-width: 560px) {
+  .rail { padding: 16px 14px 0; } .all-button { right: 12px; top: 16px; } .all-button .icon { width: 13px; }
+  .subject-nav { gap: 2px; padding-top: 18px; }
+  .subject-button { padding: 11px 9px 16px; gap: 0; } .subject-button .icon { display: none; }
+  .subject-count { margin-left: 6px; font-size: 11px; } .subject-name { font-size: 12px; }
+  .subject-button[data-subject="co"] .subject-name, .subject-button[data-subject="net"] .subject-name { font-size: 0; }
+  .subject-button[data-subject="co"] .subject-name::after { content: "计组"; font-size: 12px; }
+  .subject-button[data-subject="net"] .subject-name::after { content: "计网"; font-size: 12px; }
+  .workspace { padding: 0 16px 30px; } .topbar { min-height: 57px; gap: 6px; }
+  .topbar-date { max-width: 170px; font-size: 11px; line-height: 1.7; }
+  .font-control { padding-right: 5px; margin-right: 0; } .icon-button { width: 30px; height: 32px; } .topbar-actions { gap: 1px; }
+  .download-button { display: none; } h1 { font-size: 29px; }
+  .hero { display: block; padding-top: 27px; position: relative; }
+  .hero-copy > p { font-size: 11px; max-width: 75%; }
+  .hero-cta { margin-top: 17px; text-align: left; } .hero-cta .primary { padding: 10px 15px; font-size: 12px; }
+  .toolbar { gap: 8px; align-items: center; } .mode-switch { flex-shrink: 0; }
+  .mode-button { font-size: 11px; padding: 7px 10px; }
+  .search-wrap { order: 3; width: 100%; padding: 4px 8px; background: var(--soft); border-radius: 5px; }
+  .search { flex: 1; width: auto; font-size: 12px; } .status-select { margin-left: auto; max-width: 115px; padding-left: 7px; font-size: 11px; border-left: 0; }
+  .section-heading { padding-top: 22px; gap: 8px; } .section-heading h2 { font-size: 15px; } .section-heading > .icon { width: 18px; }
+  .section-count { font-size: 11px; } .section-heading .quiet { padding-inline: 0; font-size: 11px; }
+  .study-card { padding: 24px 18px 16px; } .card-heading { gap: 9px; margin-bottom: 13px; flex-wrap: wrap; }
+  .card-heading h3 { font-size: 16px; flex: 1; } .card-number { font-size: 11px; } .status-label { font-size: 11px; }
+  .memory-content { padding-left: 0; line-height: 1.95; } .memory-content p.pitfall { margin-top: 12px; }
+  .sources { margin-left: 0; } .card-actions { margin-left: -7px; gap: 3px; } .card-actions button { font-size: 11px; }
+  .card-actions .icon { width: 13px; height: 13px; } .master-button { padding-inline: 8px; } .quiet { padding-inline: 6px; }
+  .focus-paper { padding: 26px 22px; min-height: 330px; } .focus-paper h2 { font-size: 23px; }
+  .focus-shortcuts { display: none; } .focus-ratings { flex-direction: column; } .focus-ratings button { flex: 1; }
+  .outro { align-items: flex-start; font-size: 11px; } .page-footer { align-items: flex-start; gap: 12px; font-size: 11px; }
+  .toast { width: max-content; max-width: calc(100% - 30px); text-align: center; }
+}
+@media (max-width: 850px) { html { scroll-padding-top: 140px; } }
+@media print {
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --canvas: #fff; --surface: #fff; --ink: #17211a; --muted: #4d5950;
+    --line: #d0d2cc; --soft: #f0f1ec; --accent: #9a3218; --accent-soft: #f5e7e0;
+    --green: #245338; --green-soft: #e8efe8; --rail: #fff; --rail-ink: #17211a;
+    --rail-muted: #4d5950;
+  }
+  .rail, .topbar-actions, .hero-cta, .toolbar, .section-heading, .card-actions, .outro, .focus-view, .toast, .page-footer, .empty { display: none !important; }
+  body, .workspace { background: var(--canvas); color: var(--ink); } .workspace { margin: 0; padding: 0; max-width: none; }
+  .study-card[hidden], .cards[hidden], #reading-view[hidden], .memory-content[hidden], .sources > div { display: block !important; }
+  .study-card { break-inside: avoid; padding: 18px 20px; } .recall-hint { display: none !important; }
+  .cards { border: 0; } .study-card .memory-content { padding-left: 0; font-size: 12pt; }
+  .sources { margin-left: 0; } .sources summary { display: none; } .card-heading h3 { font-size: 15pt; }
+  .card-subject { display: block !important; }
+  .hero { padding-block: 15px; } h1 { font-size: 24pt; } .status-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><path d="M12 8v5M5 16v-3h14v3"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10.5 7.5-4 8m7-8 4 8M8 18h8"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1m0-15c3-2 6-2 10-1v15c-4-1-7-1-10 1V5Z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3m0 0c5-4 9 4 14 0v11c-5 4-9-4-14 0"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9 5c5-2 10 2 13 7a20 20 0 0 1-4 5M6 6a23 23 0 0 0-4 6c5 8 11 9 16 5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12c6-10 14-10 20 0-6 10-14 10-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-6 9-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m-2-2 1-1a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V2h12v6M6 18H3V9h18v9h-3M6 14h12v8H6v-8Z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main-content">跳到背诵内容</a>
+<aside class="rail" aria-label="科目与背诵进度">
+  <div class="brand"><svg class="brand-mark" viewBox="0 0 36 40" aria-hidden="true"><path d="M3 3h11c3 0 4 2 4 4v30c0-3-2-5-5-5H3V3Zm30 0H22c-3 0-4 2-4 4v30c0-3 2-5 5-5h10V3Z"/><path d="M8 9h5M8 14h5m10-5h5m-5 5h5"/></svg><div><span class="brand-name">四〇八</span><span class="brand-note">考前知识手册</span></div></div>
+  <hr class="rail-divider"><p class="nav-label">今日四科</p>
+  <nav class="subject-nav" aria-label="选择科目"><button class="subject-button" data-subject="ds" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-tree"></use></svg><span class="subject-name">数据结构</span><span class="subject-count" data-count-for="ds">0/1</span><span class="subject-meter"><span></span></span></button>
+<button class="subject-button" data-subject="co" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-cpu"></use></svg><span class="subject-name">计算机组成原理</span><span class="subject-count" data-count-for="co">0/1</span><span class="subject-meter"><span></span></span></button>
+<button class="subject-button" data-subject="os" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-layers"></use></svg><span class="subject-name">操作系统</span><span class="subject-count" data-count-for="os">0/1</span><span class="subject-meter"><span></span></span></button>
+<button class="subject-button" data-subject="net" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-network"></use></svg><span class="subject-name">计算机网络</span><span class="subject-count" data-count-for="net">0/1</span><span class="subject-meter"><span></span></span></button></nav>
+  <button class="all-button" type="button" id="all-subjects" aria-pressed="false"><svg class="icon"><use href="#i-grid"/></svg>全部 4 个知识点</button>
+  <div class="rail-bottom"><div class="progress-caption"><span>今日掌握进度</span><strong id="progress-count">0 <small>/ 4</small></strong></div><div class="progress-grid" id="progress-grid" aria-hidden="true"></div><p class="rail-hint">读懂一遍，合上复述。<br>把不确定的，留给下一遍。</p></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><p class="topbar-date">日期：2026-12-12｜目标：2027年考研408</p><div class="topbar-actions"><div class="font-control" aria-label="阅读字号"><button class="icon-button" type="button" id="font-smaller" aria-label="缩小正文">A−</button><button class="icon-button" type="button" id="font-larger" aria-label="放大正文">A+</button></div><button class="icon-button" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon"><use href="#i-sun"/></svg></button><button class="icon-button" id="print-button" type="button" aria-label="打印全部知识点" title="打印全部知识点"><svg class="icon"><use href="#i-print"/></svg></button><button class="icon-button download-button" id="download-button" type="button" aria-label="下载Markdown正文" title="下载Markdown正文"><svg class="icon"><use href="#i-download"/></svg></button></div></header>
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-label="今日背诵总览"><div class="hero-copy"><h1>今日<span class="hero-accent">考前背诵</span></h1><p>四门科目，<strong>4 个知识点</strong>。每次专注一个，把结论记清楚。</p></div><div class="hero-cta"><button class="primary" type="button" id="start-recall">开始背诵<svg class="icon"><use href="#i-arrow"/></svg></button><p>先回忆，再核对</p></div></section>
+    <div class="toolbar" aria-label="阅读控制"><div class="mode-switch" role="group" aria-label="阅读方式"><button class="mode-button" id="reading-mode" type="button" aria-pressed="true"><svg class="icon"><use href="#i-book"/></svg>阅读</button><button class="mode-button" id="recall-mode" type="button" aria-pressed="false"><svg class="icon"><use href="#i-layers"/></svg>背诵</button></div><label class="search-wrap"><svg class="icon"><use href="#i-search"/></svg><input class="search" type="search" placeholder="搜索全部知识点" aria-label="搜索全部知识点"><kbd class="search-shortcut">/</kbd></label><select class="status-select" id="status-filter" aria-label="按掌握状态筛选"><option value="all">全部状态</option><option value="pending">待背诵</option><option value="review">需加强</option><option value="mastered">已掌握</option></select></div>
+    <section id="reading-view" aria-label="知识点阅读"><div class="section-heading"><svg class="icon" id="section-icon"><use href="#i-tree"/></svg><h2 id="section-name">数据结构</h2><span class="section-count" id="section-count"></span><button class="quiet" id="toggle-all" type="button"><svg class="icon"><use href="#i-eye-off"/></svg><span>隐藏本页内容</span></button></div><div class="cards" id="cards" data-deck-id="a130053c658f563b579bebbb"><article class="study-card" id="card-1" data-card-id="card-1" data-subject="ds" data-title="二叉搜索树的判定" data-search="一、数据结构｜二叉搜索树的判定 二叉搜索树的判定 记住： 左子树都小，右子树都大；检查的是整棵子树。 1. 关键字互异时，二叉搜索树的中序遍历严格递增；反过来，也可据此判定。 2. 判定时可在中序遍历中比较前后结点，或递归向左右子树传递上下界。 3. 只比较父结点与左右孩子不够：根为10、左孩子为5、5的右孩子为12，仍不符合要求。 易错： “左小右大”的约束要传到全部后代，不能只检查相邻两层。" data-status="pending">
+  <p class="card-subject">数据结构</p>
+  <div class="card-heading"><span class="card-number">01</span><h3>二叉搜索树的判定</h3><span class="status-label">待背诵</span></div>
+  <div class="memory-content" id="card-1-content"><p><strong>记住：</strong> 左子树都小，右子树都大；检查的是整棵子树。</p>
+<ol><li>关键字互异时，二叉搜索树的<strong>中序遍历严格递增</strong>；反过来，也可据此判定。</li><li>判定时可在中序遍历中比较前后结点，或递归向左右子树传递<strong>上下界</strong>。</li><li>只比较父结点与左右孩子不够：根为10、左孩子为5、5的右孩子为12，仍不符合要求。</li></ol>
+<p><strong>易错：</strong> “左小右大”的约束要传到全部后代，不能只检查相邻两层。</p></div>
+  <p class="recall-hint" hidden>停一下，试着完整复述这个知识点。</p>
+  <details class="sources"><summary><svg class="icon " aria-hidden="true"><use href="#i-link"></use></svg><span>本地笔记 + 联网核验</span><svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg></summary><div><p><strong>依据：</strong> <a href="https://github.com/ly9098-prog/408-Obsidian-Full-Note/blob/main/CS408-Obsidian-Note-latest/1%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/7%20%E6%9F%A5%E6%89%BE/7.3.1%20%E4%BA%8C%E5%8F%89%E6%8E%92%E5%BA%8F%E6%A0%91BST.md">本地笔记</a> · <a href="https://www.csgraduates.com/study_methods/408quiz/2022/">2022年第41题（社区整理）</a></p></div></details>
+  <div class="card-actions"><button class="quiet reveal-button" type="button" aria-expanded="true" aria-controls="card-1-content"><svg class="icon " aria-hidden="true"><use href="#i-eye-off"></use></svg><span>隐藏内容</span></button><span class="action-spacer"></span><button class="review-button quiet" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-flag"></use></svg><span>需加强</span></button><button class="master-button" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-check"></use></svg><span>已掌握</span></button></div>
+</article>
+<article class="study-card" id="card-2" data-card-id="card-2" data-subject="co" data-title="Cache地址怎么拆" data-search="二、计算机组成原理｜Cache地址怎么拆 Cache地址怎么拆 记住： 先算块内位，再算组号位，剩下的是标记位。 1. 设按字节编址，地址长n位，块大小B字节，Cache数据区C字节，每组A块；B和组数均为2的幂。 2. 块内地址b＝log₂B；组数S＝C/(A×B)，组号位数s＝log₂S；主存块号对S取模得到组号。 3. 地址划分为标记｜组号｜块内地址，标记位数t＝n−s−b。 易错： C是数据区容量；题目若给总容量，还要考虑标记、有效位等开销。" data-status="pending">
+  <p class="card-subject">计算机组成原理</p>
+  <div class="card-heading"><span class="card-number">02</span><h3>Cache地址怎么拆</h3><span class="status-label">待背诵</span></div>
+  <div class="memory-content" id="card-2-content"><p><strong>记住：</strong> 先算块内位，再算组号位，剩下的是标记位。</p>
+<ol><li>设按字节编址，地址长n位，块大小B字节，Cache数据区C字节，每组A块；B和组数均为2的幂。</li><li><strong>块内地址b＝log₂B</strong>；组数S＝C/(A×B)，组号位数s＝log₂S；主存块号对S取模得到组号。</li><li>地址划分为<strong>标记｜组号｜块内地址</strong>，标记位数t＝n−s−b。</li></ol>
+<p><strong>易错：</strong> C是数据区容量；题目若给总容量，还要考虑标记、有效位等开销。</p></div>
+  <p class="recall-hint" hidden>停一下，试着完整复述这个知识点。</p>
+  <details class="sources"><summary><svg class="icon " aria-hidden="true"><use href="#i-link"></use></svg><span>本地笔记 + 联网核验</span><svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg></summary><div><p><strong>依据：</strong> <a href="https://github.com/ly9098-prog/408-Obsidian-Full-Note/blob/main/CS408-Obsidian-Note-latest/2%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86/3%20%E5%AD%98%E5%82%A8%E7%B3%BB%E7%BB%9F/3.5.3%20Cache%E5%92%8C%E4%B8%BB%E5%AD%98%E7%9A%84%E6%98%A0%E5%B0%84%E6%96%B9%E5%BC%8F.md">本地笔记</a> · <a href="https://www.csgraduates.com/study_methods/408quiz/2023/">2023年第43题（社区整理）</a></p></div></details>
+  <div class="card-actions"><button class="quiet reveal-button" type="button" aria-expanded="true" aria-controls="card-2-content"><svg class="icon " aria-hidden="true"><use href="#i-eye-off"></use></svg><span>隐藏内容</span></button><span class="action-spacer"></span><button class="review-button quiet" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-flag"></use></svg><span>需加强</span></button><button class="master-button" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-check"></use></svg><span>已掌握</span></button></div>
+</article>
+<article class="study-card" id="card-3" data-card-id="card-3" data-subject="os" data-title="进程状态转换" data-search="三、操作系统｜进程状态转换 进程状态转换 记住： 就绪只缺CPU，阻塞还在等事件。 1. 就绪→运行：被调度；运行→就绪：时间片用完，或被更高优先级进程抢占。 2. 运行→阻塞：请求的资源暂不可用，或需要等待I/O等事件完成。 3. 阻塞→就绪：等待事件发生后被唤醒；得到CPU还需要调度，不能直接变为运行态。 易错： 系统调用引起用户态转内核态，但不一定阻塞，也不一定发生进程切换。" data-status="pending">
+  <p class="card-subject">操作系统</p>
+  <div class="card-heading"><span class="card-number">03</span><h3>进程状态转换</h3><span class="status-label">待背诵</span></div>
+  <div class="memory-content" id="card-3-content"><p><strong>记住：</strong> 就绪只缺CPU，阻塞还在等事件。</p>
+<ol><li><strong>就绪→运行</strong>：被调度；<strong>运行→就绪</strong>：时间片用完，或被更高优先级进程抢占。</li><li><strong>运行→阻塞</strong>：请求的资源暂不可用，或需要等待I/O等事件完成。</li><li><strong>阻塞→就绪</strong>：等待事件发生后被唤醒；得到CPU还需要调度，不能直接变为运行态。</li></ol>
+<p><strong>易错：</strong> 系统调用引起用户态转内核态，但不一定阻塞，也不一定发生进程切换。</p></div>
+  <p class="recall-hint" hidden>停一下，试着完整复述这个知识点。</p>
+  <details class="sources"><summary><svg class="icon " aria-hidden="true"><use href="#i-link"></use></svg><span>本地笔记 + 联网核验</span><svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg></summary><div><p><strong>依据：</strong> <a href="https://github.com/ly9098-prog/408-Obsidian-Full-Note/blob/main/CS408-Obsidian-Note-latest/3%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/2%20%E8%BF%9B%E7%A8%8B%E4%B8%8E%E7%BA%BF%E7%A8%8B/%E8%BF%9B%E7%A8%8B%E7%8A%B6%E6%80%81%E7%9A%84%E8%BD%AC%E6%8D%A2.md">本地笔记</a> · <a href="https://www.csgraduates.com/study_methods/408quiz/2023/">2023年第27题（社区整理）</a></p></div></details>
+  <div class="card-actions"><button class="quiet reveal-button" type="button" aria-expanded="true" aria-controls="card-3-content"><svg class="icon " aria-hidden="true"><use href="#i-eye-off"></use></svg><span>隐藏内容</span></button><span class="action-spacer"></span><button class="review-button quiet" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-flag"></use></svg><span>需加强</span></button><button class="master-button" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-check"></use></svg><span>已掌握</span></button></div>
+</article>
+<article class="study-card" id="card-4" data-card-id="card-4" data-subject="net" data-title="TCP序号与确认号" data-search="四、计算机网络｜TCP序号与确认号 TCP序号与确认号 记住： 序号按字节编；确认号说“下一个想要谁”。 1. 数据报文段的序号seq表示本段第一个数据字节的编号，不是报文段的编号。 2. 确认号ack表示期望收到的下一个序号；ack＝501，表示此前到500为止的数据已连续收到，失序数据不推进累计确认。 3. SYN和FIN各占一个序号；不携带数据且不含SYN、FIN的纯ACK不占序号。 易错： ack不是最后收到的字节序号；数据、SYN、FIN分别计算序号占用。" data-status="pending">
+  <p class="card-subject">计算机网络</p>
+  <div class="card-heading"><span class="card-number">04</span><h3>TCP序号与确认号</h3><span class="status-label">待背诵</span></div>
+  <div class="memory-content" id="card-4-content"><p><strong>记住：</strong> 序号按字节编；确认号说“下一个想要谁”。</p>
+<ol><li>数据报文段的<strong>序号seq</strong>表示本段第一个数据字节的编号，不是报文段的编号。</li><li><strong>确认号ack</strong>表示期望收到的下一个序号；ack＝501，表示此前到500为止的数据已连续收到，失序数据不推进累计确认。</li><li><strong>SYN和FIN各占一个序号</strong>；不携带数据且不含SYN、FIN的纯ACK不占序号。</li></ol>
+<p><strong>易错：</strong> ack不是最后收到的字节序号；数据、SYN、FIN分别计算序号占用。</p></div>
+  <p class="recall-hint" hidden>停一下，试着完整复述这个知识点。</p>
+  <details class="sources"><summary><svg class="icon " aria-hidden="true"><use href="#i-link"></use></svg><span>本地笔记 + 联网核验</span><svg class="icon " aria-hidden="true"><use href="#i-chevron"></use></svg></summary><div><p><strong>依据：</strong> <a href="https://github.com/ly9098-prog/408-Obsidian-Full-Note/blob/main/CS408-Obsidian-Note-latest/4%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/5%20%E4%BC%A0%E8%BE%93%E5%B1%82/5.3.4%20TCP%E5%8F%AF%E9%9D%A0%E4%BC%A0%E8%BE%93.md">本地笔记</a> · <a href="https://www.rfc-editor.org/rfc/rfc9293.html">RFC 9293 §3.1、§3.4</a></p></div></details>
+  <div class="card-actions"><button class="quiet reveal-button" type="button" aria-expanded="true" aria-controls="card-4-content"><svg class="icon " aria-hidden="true"><use href="#i-eye-off"></use></svg><span>隐藏内容</span></button><span class="action-spacer"></span><button class="review-button quiet" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-flag"></use></svg><span>需加强</span></button><button class="master-button" type="button" aria-pressed="false"><svg class="icon " aria-hidden="true"><use href="#i-check"></use></svg><span>已掌握</span></button></div>
+</article></div><div class="empty" id="empty" hidden><svg class="icon"><use href="#i-search"/></svg><h3>这里暂时没有匹配的知识点</h3><p>试着换个关键词，或清除掌握状态筛选。</p><button class="secondary" type="button" id="clear-filters">清除筛选</button></div><div class="outro"><span id="page-summary">每个结论，都值得再复述一遍。</span><button class="quiet" id="next-subject" type="button">下一科<svg class="icon"><use href="#i-arrow"/></svg></button></div></section>
+    <section class="focus-view" id="focus-view" aria-label="单卡背诵" hidden><div class="focus-meta"><span id="focus-subject"></span><span id="focus-count" aria-live="polite"></span></div><div class="focus-track"><span id="focus-progress"></span></div><div class="focus-paper" id="focus-paper"><p class="focus-question"><svg class="icon"><use href="#i-book"/></svg>试着用自己的话，复述这个知识点</p><h2 id="focus-title" tabindex="-1"></h2><p class="focus-invitation" id="focus-invitation">想一想核心结论，还有哪些条件不能漏掉？</p><div class="memory-content" id="focus-answer" hidden></div><button class="primary focus-flip" id="focus-flip" type="button">显示背诵内容<svg class="icon"><use href="#i-eye"/></svg></button><div class="focus-ratings" id="focus-ratings" hidden><button class="secondary" id="focus-review" type="button"><svg class="icon"><use href="#i-flag"/></svg>需加强，稍后再背</button><button class="primary" id="focus-master" type="button"><svg class="icon"><use href="#i-check"/></svg>已掌握，下一个</button></div></div><div class="focus-empty" id="focus-empty" hidden><h2 tabindex="-1">这一轮，已完整走过。</h2><p id="focus-result"></p><button class="primary" id="focus-restart" type="button">再背一轮</button></div><div class="focus-navigation"><button class="quiet" id="focus-prev" type="button"><svg class="icon"><use href="#i-back"/></svg>上一个</button><span class="focus-shortcuts"><kbd>空格</kbd> 显示内容 · <kbd>← →</kbd> 切换 · <kbd>Esc</kbd> 返回阅读</span><button class="quiet" id="focus-next" type="button">下一个<svg class="icon"><use href="#i-arrow"/></svg></button></div></section>
+  </main>
+  <section class="notes-panel"><h2>资料说明</h2><p>以上为本地笔记与公开资料核验后的基础背诵内容，非押题。真题网页为社区整理，核验日期：2026-12-12。</p>
+<p>笔记归属：<a href="https://github.com/XColorful/CS408-Obsidian-Note">XColorful</a>，底稿致谢：<a href="https://github.com/ddy-ddy/cs-408">ddy-ddy/cs-408</a>；本背诵整理按<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>共享。</p></section>
+  <footer class="page-footer"><span><svg class="icon"><use href="#i-lock"/></svg>进度保存在本机浏览器</span><span>离线可读 · 来源可查 · 随时重温</span></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="source-markdown">"# 408 今日考前背诵\n\n> 日期：2026-12-12｜目标：2027年考研408\n\n## 一、数据结构｜二叉搜索树的判定\n\n**记住：** 左子树都小，右子树都大；检查的是整棵子树。\n\n1. 关键字互异时，二叉搜索树的**中序遍历严格递增**；反过来，也可据此判定。\n2. 判定时可在中序遍历中比较前后结点，或递归向左右子树传递**上下界**。\n3. 只比较父结点与左右孩子不够：根为10、左孩子为5、5的右孩子为12，仍不符合要求。\n\n**易错：** “左小右大”的约束要传到全部后代，不能只检查相邻两层。\n\n**依据：** [本地笔记](https://github.com/ly9098-prog/408-Obsidian-Full-Note/blob/main/CS408-Obsidian-Note-latest/1%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/7%20%E6%9F%A5%E6%89%BE/7.3.1%20%E4%BA%8C%E5%8F%89%E6%8E%92%E5%BA%8F%E6%A0%91BST.md) · [2022年第41题（社区整理）](https://www.csgraduates.com/study_methods/408quiz/2022/)\n\n## 二、计算机组成原理｜Cache地址怎么拆\n\n**记住：** 先算块内位，再算组号位，剩下的是标记位。\n\n1. 设按字节编址，地址长n位，块大小B字节，Cache数据区C字节，每组A块；B和组数均为2的幂。\n2. **块内地址b＝log₂B**；组数S＝C/(A×B)，组号位数s＝log₂S；主存块号对S取模得到组号。\n3. 地址划分为**标记｜组号｜块内地址**，标记位数t＝n−s−b。\n\n**易错：** C是数据区容量；题目若给总容量，还要考虑标记、有效位等开销。\n\n**依据：** [本地笔记](https://github.com/ly9098-prog/408-Obsidian-Full-Note/blob/main/CS408-Obsidian-Note-latest/2%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86/3%20%E5%AD%98%E5%82%A8%E7%B3%BB%E7%BB%9F/3.5.3%20Cache%E5%92%8C%E4%B8%BB%E5%AD%98%E7%9A%84%E6%98%A0%E5%B0%84%E6%96%B9%E5%BC%8F.md) · [2023年第43题（社区整理）](https://www.csgraduates.com/study_methods/408quiz/2023/)\n\n## 三、操作系统｜进程状态转换\n\n**记住：** 就绪只缺CPU，阻塞还在等事件。\n\n1. **就绪→运行**：被调度；**运行→就绪**：时间片用完，或被更高优先级进程抢占。\n2. **运行→阻塞**：请求的资源暂不可用，或需要等待I/O等事件完成。\n3. **阻塞→就绪**：等待事件发生后被唤醒；得到CPU还需要调度，不能直接变为运行态。\n\n**易错：** 系统调用引起用户态转内核态，但不一定阻塞，也不一定发生进程切换。\n\n**依据：** [本地笔记](https://github.com/ly9098-prog/408-Obsidian-Full-Note/blob/main/CS408-Obsidian-Note-latest/3%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/2%20%E8%BF%9B%E7%A8%8B%E4%B8%8E%E7%BA%BF%E7%A8%8B/%E8%BF%9B%E7%A8%8B%E7%8A%B6%E6%80%81%E7%9A%84%E8%BD%AC%E6%8D%A2.md) · [2023年第27题（社区整理）](https://www.csgraduates.com/study_methods/408quiz/2023/)\n\n## 四、计算机网络｜TCP序号与确认号\n\n**记住：** 序号按字节编；确认号说“下一个想要谁”。\n\n1. 数据报文段的**序号seq**表示本段第一个数据字节的编号，不是报文段的编号。\n2. **确认号ack**表示期望收到的下一个序号；ack＝501，表示此前到500为止的数据已连续收到，失序数据不推进累计确认。\n3. **SYN和FIN各占一个序号**；不携带数据且不含SYN、FIN的纯ACK不占序号。\n\n**易错：** ack不是最后收到的字节序号；数据、SYN、FIN分别计算序号占用。\n\n**依据：** [本地笔记](https://github.com/ly9098-prog/408-Obsidian-Full-Note/blob/main/CS408-Obsidian-Note-latest/4%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/5%20%E4%BC%A0%E8%BE%93%E5%B1%82/5.3.4%20TCP%E5%8F%AF%E9%9D%A0%E4%BC%A0%E8%BE%93.md) · [RFC 9293 §3.1、§3.4](https://www.rfc-editor.org/rfc/rfc9293.html)\n\n## 资料说明\n\n以上为本地笔记与公开资料核验后的基础背诵内容，非押题。真题网页为社区整理，核验日期：2026-12-12。\n\n笔记归属：[XColorful](https://github.com/XColorful/CS408-Obsidian-Note)，底稿致谢：[ddy-ddy/cs-408](https://github.com/ddy-ddy/cs-408)；本背诵整理按[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)共享。\n"</script>
+<script>
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const root = document.documentElement;
+  const cards = [...document.querySelectorAll('.study-card')];
+  const subjectButtons = [...document.querySelectorAll('.subject-button')];
+  const subjects = { ds: ['数据结构','tree'], co: ['计算机组成原理','cpu'], os: ['操作系统','layers'], net: ['计算机网络','network'] };
+  const statuses = {pending:'待背诵',review:'需加强',mastered:'已掌握'};
+  const deckKey = 'exam408-v2:' + $('#cards').dataset.deckId;
+  function load(key, fallback) { try { const value = JSON.parse(localStorage.getItem(key)); return value === null ? fallback : value; } catch (_) { return fallback; } }
+  function store(key, value) { try { localStorage.setItem(key,JSON.stringify(value)); return true; } catch (_) { return false; } }
+  let state = load(deckKey,{});
+  if (!state || typeof state !== 'object' || Array.isArray(state)) state = {};
+  let currentSubject = subjectButtons[0]?.dataset.subject || 'all';
+  let mode = 'reading';
+  let focusCards = [], focusIndex = 0, revealed = false, toastTimer;
+  let fontSize = Number(load('exam408-font-size',17));
+  if (!Number.isFinite(fontSize)) fontSize = 17;
+  fontSize = Math.max(15,Math.min(21,fontSize));
+  function setFont() { root.style.setProperty('--body-size',fontSize+'px'); $('#font-smaller').disabled = fontSize <= 15; $('#font-larger').disabled = fontSize >= 21; }
+  setFont();
+  const theme = load('exam408-theme-v2','light');
+  if (theme === 'dark') root.dataset.theme = 'dark';
+  function toast(message) { $('#toast').textContent = message; $('#toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').classList.remove('show'),2200); }
+  function getStatus(card) { return Object.hasOwn(statuses,state[card.id]) ? state[card.id] : 'pending'; }
+  cards.forEach(card => {
+    const dot = document.createElement('span'); dot.className = 'progress-dot'; dot.dataset.forCard = card.id; $('#progress-grid').append(dot);
+    card.querySelectorAll('.memory-content p').forEach(p => { if (p.textContent.startsWith('易错：')) p.classList.add('pitfall'); });
+  });
+  function updateStatusUI() {
+    let mastered = 0;
+    cards.forEach(card => {
+      const status = getStatus(card);
+      card.dataset.status = status;
+      card.querySelector('.status-label').textContent = statuses[status];
+      card.querySelector('.master-button').setAttribute('aria-pressed',String(status === 'mastered'));
+      card.querySelector('.review-button').setAttribute('aria-pressed',String(status === 'review'));
+      card.querySelector('.master-button span').textContent = status === 'mastered' ? '已掌握' : '标记掌握';
+      const dot = $('#progress-grid').querySelector('[data-for-card="'+card.id+'"]'); dot.className = 'progress-dot '+status;
+      if (status === 'mastered') mastered++;
+    });
+    $('#progress-count').innerHTML = mastered+' <small>/ '+cards.length+'</small>';
+    subjectButtons.forEach(button => {
+      const subset = cards.filter(card => card.dataset.subject === button.dataset.subject);
+      const count = subset.filter(card => getStatus(card) === 'mastered').length;
+      button.querySelector('.subject-count').textContent = count+'/'+subset.length;
+      button.querySelector('.subject-meter span').style.width = (count / subset.length * 100)+'%';
+    });
+  }
+  function matches(card) {
+    const query = $('.search').value.trim().toLowerCase();
+    const subjectMatch = query || currentSubject === 'all' || card.dataset.subject === currentSubject;
+    const status = $('#status-filter').value;
+    return subjectMatch && (!query || card.dataset.search.toLowerCase().includes(query)) && (status === 'all' || getStatus(card) === status);
+  }
+  function currentCards() { return cards.filter(matches); }
+  function updateFoldControl() {
+    const visible = currentCards();
+    const allHidden = visible.length && visible.every(card => card.querySelector('.memory-content').hidden);
+    $('#toggle-all span').textContent = allHidden ? '显示本页内容' : '隐藏本页内容';
+    $('#toggle-all').disabled = !visible.length;
+  }
+  function applyFilters() {
+    const filtered = currentCards();
+    cards.forEach(card => { card.hidden = !filtered.includes(card); });
+    $('#cards').hidden = filtered.length === 0;
+    $('#empty').hidden = filtered.length > 0;
+    const searching = Boolean($('.search').value.trim());
+    const active = searching ? 'all' : currentSubject;
+    $('#cards').dataset.all = String(active === 'all');
+    subjectButtons.forEach(button => { button.setAttribute('aria-pressed',String(active === button.dataset.subject)); });
+    $('#all-subjects').setAttribute('aria-pressed',String(active === 'all'));
+    $('#section-name').textContent = searching ? '搜索结果' : active === 'all' ? '全部知识点' : subjects[active]?.[0] || '今日知识';
+    $('#section-icon use').setAttribute('href','#i-'+(subjects[active]?.[1] || 'grid'));
+    $('#section-count').textContent = filtered.length+' 个知识点';
+    const done = filtered.filter(card => getStatus(card) === 'mastered').length;
+    $('#page-summary').textContent = filtered.length ? '本页 '+filtered.length+' 个知识点 · 已掌握 '+done+' 个' : '';
+    $('#next-subject').hidden = active === 'all';
+    updateFoldControl();
+    if (mode === 'recall') { focusCards = filtered; focusIndex = 0; renderFocus(false); }
+  }
+  function selectSubject(sid) {
+    currentSubject = sid; $('.search').value = ''; $('#status-filter').value = 'all';
+    applyFilters();
+    if (window.scrollY > $('.toolbar').offsetTop) $('.toolbar').scrollIntoView({block:'start'});
+  }
+  function setFolded(card, hide) {
+    card.querySelector('.memory-content').hidden = hide;
+    card.querySelector('.recall-hint').hidden = !hide;
+    const button = card.querySelector('.reveal-button');
+    button.setAttribute('aria-expanded',String(!hide));
+    button.querySelector('span').textContent = hide ? '显示内容' : '隐藏内容';
+    button.querySelector('use').setAttribute('href','#i-'+(hide ? 'eye' : 'eye-off'));
+  }
+  function changeStatus(card, status, refilter = true) {
+    state[card.id] = status;
+    store(deckKey,state);
+    updateStatusUI();
+    if (refilter) applyFilters();
+  }
+  cards.forEach(card => {
+    card.querySelector('.master-button').addEventListener('click',() => { changeStatus(card,getStatus(card)==='mastered'?'pending':'mastered'); toast(getStatus(card)==='mastered'?'已记下，这个知识点你掌握了。':'已恢复为待背诵。'); });
+    card.querySelector('.review-button').addEventListener('click',() => { changeStatus(card,getStatus(card)==='review'?'pending':'review'); toast(getStatus(card)==='review'?'已标记，稍后可以筛选「需加强」。':'已恢复为待背诵。'); });
+    card.querySelector('.reveal-button').addEventListener('click',() => { setFolded(card,!card.querySelector('.memory-content').hidden); updateFoldControl(); });
+  });
+  function setMode(next) {
+    mode = next;
+    $('#reading-view').hidden = mode !== 'reading'; $('#focus-view').hidden = mode !== 'recall';
+    $('#reading-mode').setAttribute('aria-pressed',String(mode==='reading'));
+    $('#recall-mode').setAttribute('aria-pressed',String(mode==='recall'));
+    if (mode === 'recall') { focusCards = currentCards(); focusIndex = 0; renderFocus(); }
+  }
+  function renderFocus(moveFocus = true) {
+    const finished = focusCards.length > 0 && focusIndex >= focusCards.length;
+    const empty = focusCards.length === 0;
+    $('#focus-paper').hidden = finished || empty;
+    $('#focus-empty').hidden = !finished && !empty;
+    $('#focus-restart').hidden = empty;
+    $('#focus-empty h2').textContent = empty ? '没有符合筛选的知识点' : '这一轮，已完整走过。';
+    $('#focus-result').textContent = empty ? '换个科目，或清除搜索和掌握状态筛选。' : '本轮 '+focusCards.length+' 个知识点，已掌握 '+focusCards.filter(card => getStatus(card)==='mastered').length+' 个。标记「需加强」的可以再背一遍。';
+    $('#focus-prev').disabled = focusIndex <= 0 || empty;
+    $('#focus-next').disabled = finished || empty;
+    $('#focus-count').textContent = empty ? '0 / 0' : Math.min(focusIndex+1,focusCards.length)+' / '+focusCards.length;
+    $('#focus-progress').style.width = (empty ? 0 : Math.min(focusIndex+1,focusCards.length) / focusCards.length * 100)+'%';
+    if (finished || empty) {
+      $('#focus-subject').textContent = '';
+      if (moveFocus) $('#focus-empty h2').focus({preventScroll:true});
+      return;
+    }
+    const card = focusCards[focusIndex];
+    $('#focus-subject').textContent = subjects[card.dataset.subject]?.[0] || '';
+    $('#focus-title').replaceChildren(...[...card.querySelector('h3').childNodes].map(node => node.cloneNode(true)));
+    $('#focus-answer').replaceChildren(...[...card.querySelector('.memory-content').children].map(node => node.cloneNode(true)));
+    revealed = false; $('#focus-answer').hidden = true; $('#focus-invitation').hidden = false; $('#focus-flip').hidden = false; $('#focus-ratings').hidden = true;
+    if (moveFocus) $('#focus-title').focus({preventScroll:true});
+  }
+  function flip() {
+    if (!focusCards[focusIndex] || revealed) return;
+    revealed = true; $('#focus-answer').hidden = false; $('#focus-invitation').hidden = true; $('#focus-flip').hidden = true; $('#focus-ratings').hidden = false;
+    $('#focus-review').focus({preventScroll:true});
+  }
+  function navigateFocus(delta) { if (!focusCards.length) return; focusIndex = Math.max(0,Math.min(focusCards.length,focusIndex+delta)); renderFocus(); }
+  function rate(status) { const card = focusCards[focusIndex]; if (!card || !revealed) return; changeStatus(card,status,false); navigateFocus(1); }
+  subjectButtons.forEach(button => button.addEventListener('click',() => selectSubject(button.dataset.subject)));
+  $('#all-subjects').addEventListener('click',() => selectSubject('all'));
+  $('#next-subject').addEventListener('click',() => { const order = subjectButtons.map(button=>button.dataset.subject); selectSubject(order[(order.indexOf(currentSubject)+1)%order.length]); $('.toolbar').scrollIntoView({block:'start'}); });
+  $('.search').addEventListener('input',applyFilters);
+  $('#status-filter').addEventListener('change',applyFilters);
+  $('#clear-filters').addEventListener('click',() => { $('.search').value=''; $('#status-filter').value='all'; applyFilters(); });
+  $('#toggle-all').addEventListener('click',() => { const visible=currentCards(); const hide=!visible.every(card=>card.querySelector('.memory-content').hidden); visible.forEach(card=>setFolded(card,hide)); updateFoldControl(); });
+  $('#reading-mode').addEventListener('click',() => { setMode('reading'); applyFilters(); });
+  $('#recall-mode').addEventListener('click',() => setMode('recall'));
+  $('#start-recall').addEventListener('click',() => { setMode('recall'); $('.toolbar').scrollIntoView({block:'start'}); });
+  $('#focus-flip').addEventListener('click',flip);
+  $('#focus-prev').addEventListener('click',() => navigateFocus(-1));
+  $('#focus-next').addEventListener('click',() => navigateFocus(1));
+  $('#focus-review').addEventListener('click',() => rate('review'));
+  $('#focus-master').addEventListener('click',() => rate('mastered'));
+  $('#focus-restart').addEventListener('click',() => { focusCards=currentCards(); focusIndex=0; renderFocus(); });
+  $('#theme-toggle').addEventListener('click',() => { const next=root.dataset.theme==='dark'?'light':'dark'; root.dataset.theme=next; store('exam408-theme-v2',next); });
+  $('#font-smaller').addEventListener('click',() => { fontSize=Math.max(15,fontSize-1); setFont(); store('exam408-font-size',fontSize); });
+  $('#font-larger').addEventListener('click',() => { fontSize=Math.min(21,fontSize+1); setFont(); store('exam408-font-size',fontSize); });
+  let printDetails = [];
+  window.addEventListener('beforeprint',() => {
+    printDetails = [...document.querySelectorAll('.sources')].map(el => [el,el.open]);
+    printDetails.forEach(([el]) => {el.open=true;});
+  });
+  window.addEventListener('afterprint',() => {printDetails.forEach(([el,open])=>{el.open=open;});});
+  $('#print-button').addEventListener('click',() => window.print());
+  $('#download-button').addEventListener('click',() => { const text=JSON.parse($('#source-markdown').textContent); const blob=new Blob([text],{type:'text/markdown;charset=utf-8'}); const url=URL.createObjectURL(blob); const link=document.createElement('a'); link.href=url; link.download='408-今日考前背诵.md'; document.body.append(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); toast('已下载同内容的 Markdown 正文。'); });
+  document.addEventListener('keydown',event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const tag=event.target.tagName;
+    if (['INPUT','TEXTAREA','SELECT'].includes(tag) || event.target.isContentEditable) return;
+    if (event.key==='/') {event.preventDefault(); $('.search').focus(); return;}
+    if (mode!=='recall') return;
+    if (event.key==='Escape') {setMode('reading');applyFilters();$('#recall-mode').focus();}
+    else if (event.code==='Space' && !['BUTTON','SUMMARY','A'].includes(tag)) {event.preventDefault();flip();}
+    else if (event.key==='ArrowRight') {event.preventDefault();navigateFocus(1);}
+    else if (event.key==='ArrowLeft') {event.preventDefault();navigateFocus(-1);}
+  });
+  updateStatusUI(); applyFilters();
+})();
+</script>
+</body>
+</html>
